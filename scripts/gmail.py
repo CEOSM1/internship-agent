@@ -18,20 +18,24 @@ CREDENTIALS = Path.home() / ".config" / "internship-agent" / "credentials"
 FIELDS = ["date", "company", "to", "subject", "source", "status"]
 # Only CV formats can be attached, so a manipulated outbox cannot mail out other files.
 CV_TYPES = {".pdf", ".doc", ".docx", ".odt"}
+FOLLOWUP_DAYS, MAX_FOLLOWUPS = 7, 2
+SHARED_DOMAINS = {"gmail.com", "outlook.com", "hotmail.com", "yahoo.com", "icloud.com", "orange.fr", "free.fr"}
 
 
-def build(item, sender):
-    for key in ("company", "to", "subject", "body", "cv", "source"):
+def build(item, sender, attach=True):
+    for key in ("company", "to", "subject", "body", "source") + (("cv",) if attach else ()):
         if not str(item.get(key) or "").strip():
             raise ValueError(f"missing {key}")
     if not re.fullmatch(r"[^@\s,;<>]+@[^@\s,;<>]+\.[^@\s,;<>]+", item["to"]):
         raise ValueError("invalid recipient address")
-    cv = Path(item["cv"]).expanduser()
-    if cv.suffix.lower() not in CV_TYPES or not cv.is_file():
-        raise ValueError("CV file not found or not a PDF/Word document")
     msg = EmailMessage(policy=policy.SMTP)
     msg["From"], msg["To"], msg["Subject"] = sender, item["to"], item["subject"]
     msg.set_content(item["body"])
+    if not attach:
+        return msg
+    cv = Path(item["cv"]).expanduser()
+    if cv.suffix.lower() not in CV_TYPES or not cv.is_file():
+        raise ValueError("CV file not found or not a PDF/Word document")
     maintype, subtype = (mimetypes.guess_type(cv.name)[0] or "application/octet-stream").split("/")
     msg.add_attachment(cv.read_bytes(), maintype=maintype, subtype=subtype, filename=cv.name)
     return msg
@@ -57,6 +61,27 @@ def read_log(log):
     return list(reader), header, delimiter
 
 
+def followup_target(rows, company):
+    """Return the original application row, or raise ValueError if no follow-up is due."""
+    mine = [r for r in rows if key(r["company"] or "") == key(company)]
+    sent = [r for r in mine if r.get("status") == "sent"]
+    if not sent:
+        raise ValueError("never sent")
+    follow_ups = [r for r in mine if r.get("status") == "followup"]
+    if len(follow_ups) >= MAX_FOLLOWUPS:
+        raise ValueError("already followed up twice")
+    last = max(datetime.date.fromisoformat(r["date"]) for r in sent + follow_ups)
+    if (datetime.date.today() - last).days < FOLLOWUP_DAYS:
+        raise ValueError("too soon")
+    return sent[0]
+
+
+def reply_from(address):
+    # A colleague may answer, so match the company's domain; shared providers need the full address.
+    domain = address.rsplit("@", 1)[-1].lower()
+    return address if domain in SHARED_DOMAINS else "@" + domain
+
+
 def run(items, mode, sender, client, log, limit):
     rows, header, delimiter = read_log(log)
     today = datetime.date.today().isoformat()
@@ -65,29 +90,37 @@ def run(items, mode, sender, client, log, limit):
     results = []
     for item in items:
         company = item.get("company", "?")
-        if key(company) in applied:
+        if mode != "followup" and key(company) in applied:
             results.append((company, "skipped: already applied"))
             continue
-        if mode == "send" and sent_today >= limit:
+        if mode != "draft" and sent_today >= limit:
             results.append((company, "skipped: daily limit reached"))
             continue
         try:
-            msg = build(item, sender)
-            client.send(msg) if mode == "send" else client.draft(msg)
+            if mode == "followup":
+                first = followup_target(rows, company)
+                # Recipient comes from the log, never from the outbox.
+                item = {**item, "company": first["company"], "to": first["to"], "source": first["source"]}
+                if client.replied(first["to"], datetime.date.fromisoformat(first["date"])):
+                    raise ValueError("they wrote back")
+            msg = build(item, sender, attach=mode != "followup")
+            client.draft(msg) if mode == "draft" else client.send(msg)
         except (ValueError, OSError, smtplib.SMTPException, imaplib.IMAP4.error) as error:
             results.append((company, f"skipped: {error}"))
             continue
         applied.add(key(company))
-        status = "sent" if mode == "send" else "drafted"
+        status = {"send": "sent", "draft": "drafted", "followup": "followup"}[mode]
         # Drafts are logged too: the user may send them by hand.
         new = not log.exists()
         with log.open("a", newline="", encoding="utf-8") as f:
             writer = csv.DictWriter(f, header, delimiter=delimiter, extrasaction="ignore")
             if new:
                 writer.writeheader()
-            writer.writerow({**{k: item[k] for k in FIELDS[1:-1]}, "date": today, "status": status})
-        sent_today += mode == "send"
-        results.append((company, status))
+            row = {**{k: item[k] for k in FIELDS[1:-1]}, "date": today, "status": status}
+            writer.writerow(row)
+        rows.append(row)
+        sent_today += mode != "draft"
+        results.append((company, "followed up" if mode == "followup" else status))
     return results
 
 
@@ -104,12 +137,12 @@ def credentials(path=CREDENTIALS):
     return address, password
 
 
-def drafts_folder(lines):
-    # The folder name is translated per account; the \Drafts flag is not.
+def special_folder(lines, flag):
+    # Folder names are translated per account; flags such as \Drafts are not.
     for line in lines:
-        if rb"\Drafts" in line:
+        if flag in line:
             return re.search(rb'("[^"]*"|\S+)$', line).group(1).decode()
-    raise imaplib.IMAP4.error("no Drafts folder; is IMAP available on this account?")
+    raise imaplib.IMAP4.error(f"no {flag.decode()} folder; is IMAP available on this account?")
 
 
 class Gmail:
@@ -129,10 +162,23 @@ class Gmail:
         except (OSError, smtplib.SMTPException):
             smtp.close()  # already delivered: a failed goodbye must not cause a resend
 
+    def replied(self, address, since):
+        # shortcut: bounces come from mailer-daemon and are not detected; parse them if it matters.
+        with imaplib.IMAP4_SSL("imap.gmail.com", 993) as imap:
+            imap.login(self.address, self.password)
+            folder = special_folder(imap.list()[1], rb"\All")
+            if imap.select(folder, readonly=True)[0] != "OK":
+                raise imaplib.IMAP4.error("cannot check replies")
+            month = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()[since.month - 1]
+            status, data = imap.search(None, "FROM", f'"{reply_from(address)}"', "SINCE", f"{since.day}-{month}-{since.year}")
+            if status != "OK":
+                raise imaplib.IMAP4.error("cannot check replies")
+            return bool(data[0].split())
+
     def draft(self, msg):
         with imaplib.IMAP4_SSL("imap.gmail.com", 993) as imap:
             imap.login(self.address, self.password)
-            folder = drafts_folder(imap.list()[1])
+            folder = special_folder(imap.list()[1], rb"\Drafts")
             status, detail = imap.append(folder, r"(\Draft)", None, msg.as_bytes())
             if status != "OK":
                 raise imaplib.IMAP4.error(str(detail))
@@ -140,7 +186,7 @@ class Gmail:
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("mode", choices=["draft", "send"])
+    parser.add_argument("mode", choices=["draft", "send", "followup"])
     parser.add_argument("outbox", type=Path)
     parser.add_argument("--limit", type=int, default=10, help="max sends per day")
     args = parser.parse_args()

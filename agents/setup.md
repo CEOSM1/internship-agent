@@ -28,6 +28,6 @@ Ask with the app's question tool (`AskUserQuestion` in Claude Code), one round p
 3. Email language and tone? Match each country · English · French; formal or friendly
 4. Applications per day? 5 · 10 · 20
 
-Then ask for the CV file path and the contact details to sign with (typed answers, no choices).
+Then confirm the contact details to sign with, if the documents did not give them.
 
 Save everything to `profile.md`, marking which criteria are must-haves. Show the summary and ask what to correct before searching.

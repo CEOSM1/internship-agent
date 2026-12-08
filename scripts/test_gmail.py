@@ -18,6 +18,11 @@ class Fake:
     def draft(self, msg):
         self.drafts.append(msg)
 
+    answered = False
+
+    def replied(self, address, since):
+        return self.answered
+
 
 class GmailTest(unittest.TestCase):
     def setUp(self):
@@ -95,6 +100,43 @@ class GmailTest(unittest.TestCase):
             gmail.Gmail("me@x.test", "pw").send("msg")
             smtp.return_value.send_message.assert_called_once_with("msg")
 
+    def logged(self, *rows):
+        lines = ["date,company,to,subject,source,status"]
+        for days_ago, status in rows:
+            day = datetime.date.today() - datetime.timedelta(days=days_ago)
+            lines.append(f"{day},Acme,jobs@acme.test,Internship,https://acme.test,{status}")
+        self.log.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+    def follow(self, client=None, **kw):
+        item = {"company": "acme", "subject": "Re: Internship", "body": "Following up.", **kw}
+        return self.run_([item], mode="followup", client=client)[0]
+
+    def test_followup_goes_to_the_logged_address_without_cv(self):
+        self.logged((8, "sent"))
+        client = Fake()
+        self.assertEqual(self.follow(client, to="evil@x.test"), "followed up")
+        self.assertEqual(client.sent[0]["To"], "jobs@acme.test")
+        self.assertEqual(list(client.sent[0].iter_attachments()), [])
+        self.assertEqual(self.follow(client), "skipped: too soon")
+
+    def test_followup_refused(self):
+        for rows, reason in (((), "never sent"), (((9, "drafted"),), "never sent"),
+                             (((3, "sent"),), "too soon"),
+                             (((30, "sent"), (20, "followup"), (10, "followup")), "already followed up twice")):
+            self.logged(*rows)
+            self.assertEqual(self.follow(), f"skipped: {reason}")
+
+    def test_no_followup_after_a_reply(self):
+        self.logged((8, "sent"))
+        client = Fake()
+        client.answered = True
+        self.assertEqual(self.follow(client), "skipped: they wrote back")
+        self.assertEqual(client.sent, [])
+
+    def test_reply_search_uses_company_domain_but_not_shared_ones(self):
+        self.assertEqual(gmail.reply_from("jobs@acme.test"), "@acme.test")
+        self.assertEqual(gmail.reply_from("boss@gmail.com"), "boss@gmail.com")
+
     def test_unicode(self):
         raw = gmail.build(self.item(), "me@x.test").as_bytes()
         msg = email.message_from_bytes(raw, policy=policy.default)
@@ -108,7 +150,7 @@ class GmailTest(unittest.TestCase):
 
     def test_drafts_folder_is_found_by_flag(self):
         lines = [b'(\\HasNoChildren) "/" "INBOX"', b'(\\Drafts \\HasNoChildren) "/" "[Gmail]/Brouillons"']
-        self.assertEqual(gmail.drafts_folder(lines), '"[Gmail]/Brouillons"')
+        self.assertEqual(gmail.special_folder(lines, rb"\Drafts"), '"[Gmail]/Brouillons"')
 
 
 if __name__ == "__main__":

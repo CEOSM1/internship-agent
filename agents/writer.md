@@ -7,4 +7,6 @@ One email per company, in the profile's language, 120 to 180 words.
 - Then two or three facts from the CV that matter for it.
 - Then dates and a clear ask, the user's name and contact details.
 
+If there is a cover letter, keep the user's tone and motivations from it.
+
 No flattery, no buzzwords, nothing the CV does not support. Mention that the CV is attached.

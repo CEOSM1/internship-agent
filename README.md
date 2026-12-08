@@ -1,6 +1,6 @@
 # internship-agent
 
-An agent skill that searches internships and companies, writes a tailored application for each, and sends the ones **you approve** from your Gmail. No AI API key: your assistant does the thinking.
+An agent skill that reads your CV and cover letter, searches internships and companies, writes a tailored application for each, sends the ones **you approve** from your Gmail, and follows up when nobody answers. No AI API key: your assistant does the thinking.
 
 ## Install
 
@@ -26,7 +26,7 @@ git clone https://github.com/CEOSM1/internship-agent ~/.gemini/config/skills/int
 
 **ChatGPT, Gemini, Grok, any chat:** paste [CHAT_PROMPT.md](CHAT_PROMPT.md) and attach your CV.
 
-Then, from a folder holding your CV, say: *"Find me an internship."* The first time, it asks a few rounds of questions about the countries, positions, duration, markets and companies you want.
+Then, in an empty folder, say: *"Find me an internship."* The first time, attach your CV (and cover letter) in the chat. It then asks a few rounds of questions about the countries, positions, duration, markets and companies you want.
 
 ## Connect Gmail
 
@@ -53,6 +53,7 @@ An app password gives full access to your mail. Delete it in your Google account
 
 - Nothing is sent without your approval.
 - Only published addresses, one application per company, 10 sends a day by default.
+- Follow-ups: after 7 days, at most 2, never after a reply, and only with your approval. Say *"follow up"* whenever you like.
 - Sends and drafts are logged in `applications.csv`. Delete a row only if you really want to write to that company again, for example after deleting its draft.
 - You are the sender: check each email, and respect the anti-spam rules of your country and the terms of job sites.
 
