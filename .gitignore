@@ -1,0 +1,11 @@
+*.doc
+*.docx
+*.odt
+*.pdf
+.superpowers/
+__pycache__/
+applications.csv
+credentials
+outbox.json
+profile.md
+.DS_Store

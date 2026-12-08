@@ -1,0 +1,67 @@
+# internship-agent
+
+An agent skill that searches internships and companies, writes a tailored application for each, and sends the ones **you approve** from your Gmail. No AI API key: your assistant does the thinking.
+
+## Install
+
+**Claude Code**
+
+```bash
+git clone https://github.com/CEOSM1/internship-agent ~/.claude/skills/internship-agent
+```
+
+**Codex**
+
+```bash
+git clone https://github.com/CEOSM1/internship-agent ~/.agents/skills/internship-agent
+```
+
+**Antigravity**
+
+```bash
+git clone https://github.com/CEOSM1/internship-agent ~/.gemini/config/skills/internship-agent
+```
+
+**Claude app (claude.ai):** turn on code execution (Settings > Capabilities), zip the `internship-agent` folder, then Customize > Skills > + > Create skill > Upload a skill. There, sending needs a Gmail connector that can attach files; without one you get the texts to send yourself.
+
+**ChatGPT, Gemini, Grok, any chat:** paste [CHAT_PROMPT.md](CHAT_PROMPT.md) and attach your CV.
+
+Then, from a folder holding your CV, say: *"Find me an internship."* The first time, it asks a few rounds of questions about the countries, positions, duration, markets and companies you want.
+
+## Connect Gmail
+
+If your app has a Gmail connector that can attach files, connect it. Otherwise (Python 3.9+ needed):
+
+1. Turn on 2-Step Verification on your Google account.
+2. Create an app password at https://myaccount.google.com/apppasswords
+3. Create the credentials file **yourself**, in a terminal or editor, never in the chat:
+
+```bash
+mkdir -p ~/.config/internship-agent && touch ~/.config/internship-agent/credentials && chmod 600 ~/.config/internship-agent/credentials
+```
+
+Put these two lines in it:
+
+```
+GMAIL_ADDRESS=you@gmail.com
+GMAIL_APP_PASSWORD=xxxx xxxx xxxx xxxx
+```
+
+An app password gives full access to your mail. Delete it in your Google account when your search is over. School and work accounts often do not offer app passwords.
+
+## Safety
+
+- Nothing is sent without your approval.
+- Only published addresses, one application per company, 10 sends a day by default.
+- Sends and drafts are logged in `applications.csv`. Delete a row only if you really want to write to that company again, for example after deleting its draft.
+- You are the sender: check each email, and respect the anti-spam rules of your country and the terms of job sites.
+
+## Test
+
+```bash
+python3 -B -m unittest discover -s scripts
+```
+
+## License
+
+[MIT](LICENSE)
