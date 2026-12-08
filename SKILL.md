@@ -19,7 +19,11 @@ Find internships, write one tailored application per company, send the ones the 
 
 ## Where files go
 
-Work in the user's folder, not in this skill's folder: `documents/`, `profile.md`, `outbox.json`, `applications.csv`. In a Git repository, make sure these and the CV are ignored before creating them.
+Work in the user's folder, not in this skill's folder: `documents/`, `profile.md`, `outbox.json`, `applications.csv`, `replies.csv`, `tracker.xlsx`. In a Git repository, make sure these and the CV are ignored before creating them.
+
+## Shortcuts
+
+The user may type a shortcut: `setup` (agents/setup.md, plus reader.md for new documents), `find` (steps 2 to 5), `followup` (agents/followup.md), `kpi` (agents/tracker.md), `help` (GUIDE.md). No shortcut means the full flow. Tell new users these exist.
 
 ## Steps
 
@@ -33,6 +37,8 @@ Work in the user's folder, not in this skill's folder: `documents/`, `profile.md
 3. **Write.** Follow `agents/writer.md` for each target that has a published email. For web-form-only offers, give the link and a draft text; the user submits those.
 4. **Review.** Show a table (company, role, recipient, email source, subject), then each full email. The user approves, edits or drops each one. Show edited emails again.
 5. **Send.** Follow `agents/sender.md` with the approved emails only. Report what was sent, drafted and skipped, and why.
+After sending or following up, update the tracker (`agents/tracker.md`).
+
 6. **Follow up.** After 7 days without an answer, `agents/followup.md`. Offer to schedule a weekly check if your app can; a scheduled run only prepares follow-ups, it never sends.
 
 Give search sub-agents only the search criteria (no CV, name or contact details) and their role file. Give the writer the profile, CV, the rules above and its role file. Search and writer sub-agents never send.

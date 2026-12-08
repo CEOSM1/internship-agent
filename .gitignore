@@ -10,3 +10,5 @@ outbox.json
 profile.md
 .DS_Store
 documents/
+replies.csv
+tracker.xlsx

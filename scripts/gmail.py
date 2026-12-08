@@ -82,11 +82,34 @@ def reply_from(address):
     return address if domain in SHARED_DOMAINS else "@" + domain
 
 
+def sync(client, log):
+    """Record in replies.csv the companies that wrote back; return the new ones."""
+    replies = log.with_name("replies.csv")
+    known = {key(r["company"]) for r in read_log(replies)[0]}
+    new = []
+    for row in read_log(log)[0]:
+        name = key(row["company"])
+        if row.get("status") != "sent" or name in known:
+            continue
+        if client.replied(row["to"], datetime.date.fromisoformat(row["date"])):
+            fresh = not replies.exists()
+            _, header, delimiter = read_log(replies) if not fresh else (None, ["date", "company", "outcome"], ",")
+            with replies.open("a", newline="", encoding="utf-8") as f:
+                writer = csv.DictWriter(f, header, delimiter=delimiter, extrasaction="ignore")
+                if fresh:
+                    writer.writeheader()
+                writer.writerow({"date": datetime.date.today().isoformat(), "company": row["company"], "outcome": "replied"})
+            known.add(name)
+            new.append(row["company"])
+    return new
+
+
 def run(items, mode, sender, client, log, limit):
     rows, header, delimiter = read_log(log)
     today = datetime.date.today().isoformat()
     applied = {key(r["company"] or "") for r in rows}
     sent_today = sum(r["date"] == today and r.get("status") != "drafted" for r in rows)
+    answered = {key(r["company"]) for r in read_log(log.with_name("replies.csv"))[0]}
     results = []
     for item in items:
         company = item.get("company", "?")
@@ -99,6 +122,8 @@ def run(items, mode, sender, client, log, limit):
         try:
             if mode == "followup":
                 first = followup_target(rows, company)
+                if key(company) in answered:
+                    raise ValueError("they wrote back")
                 # Recipient comes from the log, never from the outbox.
                 item = {**item, "company": first["company"], "to": first["to"], "source": first["source"]}
                 if client.replied(first["to"], datetime.date.fromisoformat(first["date"])):
@@ -186,15 +211,27 @@ class Gmail:
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("mode", choices=["draft", "send", "followup"])
-    parser.add_argument("outbox", type=Path)
+    parser.add_argument("mode", choices=["draft", "send", "followup", "sync"])
+    parser.add_argument("outbox", type=Path, nargs="?", help="not needed for sync")
     parser.add_argument("--limit", type=int, default=10, help="max sends per day")
     args = parser.parse_args()
-    items = json.loads(args.outbox.read_text(encoding="utf-8"))
+    if args.mode != "sync" and not args.outbox:
+        parser.error("outbox file required")
     address, password = credentials()
-    results = run(items, args.mode, address, Gmail(address, password), Path("applications.csv"), args.limit)
+    client, log = Gmail(address, password), Path("applications.csv")
+    if args.mode == "sync":
+        results = [(company, "wrote back") for company in sync(client, log)]
+        print(f"{len(results)} new replies")
+    else:
+        items = json.loads(args.outbox.read_text(encoding="utf-8"))
+        results = run(items, args.mode, address, client, log, args.limit)
     for company, status in results:
         print(f"{company}: {status}")
+    import tracker  # here to avoid a circular import
+    try:
+        tracker.write()
+    except PermissionError:
+        print("tracker.xlsx is open: close it and run tracker.py")
     sys.exit(any(status.startswith("skipped") for _, status in results))
 
 

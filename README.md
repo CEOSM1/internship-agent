@@ -28,6 +28,14 @@ git clone https://github.com/CEOSM1/internship-agent ~/.gemini/config/skills/int
 
 Then, in an empty folder, say: *"Find me an internship."* The first time, attach your CV (and cover letter) in the chat. It then asks a few rounds of questions about the countries, positions, duration, markets and companies you want.
 
+**Shortcuts (Claude Code):** to get `/intern-find`, `/intern-kpi` and the others:
+
+```bash
+mkdir -p ~/.claude/commands && cp ~/.claude/skills/internship-agent/commands/*.md ~/.claude/commands/
+```
+
+New here? Read the [guide](GUIDE.md).
+
 ## Connect Gmail
 
 If your app has a Gmail connector that can attach files, connect it. Otherwise (Python 3.9+ needed):
