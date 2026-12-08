@@ -137,6 +137,18 @@ class GmailTest(unittest.TestCase):
         self.assertEqual(gmail.reply_from("jobs@acme.test"), "@acme.test")
         self.assertEqual(gmail.reply_from("boss@gmail.com"), "boss@gmail.com")
 
+    def test_password_in_quotes(self):
+        f = self.dir / "credentials"
+        f.write_text('GMAIL_ADDRESS="me@x.test"\nGMAIL_APP_PASSWORD="abcd efgh"\n')
+        self.assertEqual(gmail.credentials(f), ("me@x.test", "abcdefgh"))
+
+    def test_check_logs_in_and_sends_nothing(self):
+        with mock.patch("smtplib.SMTP_SSL") as smtp, mock.patch("imaplib.IMAP4_SSL") as imap:
+            gmail.Gmail("me@x.test", "pw").check()
+            smtp.return_value.__enter__.return_value.login.assert_called_once_with("me@x.test", "pw")
+            imap.return_value.__enter__.return_value.login.assert_called_once_with("me@x.test", "pw")
+            smtp.return_value.__enter__.return_value.send_message.assert_not_called()
+
     def test_unicode(self):
         raw = gmail.build(self.item(), "me@x.test").as_bytes()
         msg = email.message_from_bytes(raw, policy=policy.default)

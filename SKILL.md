@@ -23,7 +23,7 @@ Work in the user's folder, not in this skill's folder: `documents/`, `profile.md
 
 ## Shortcuts
 
-The user may type a shortcut: `setup` (agents/setup.md, plus reader.md for new documents), `find` (steps 2 to 5), `followup` (agents/followup.md), `kpi` (agents/tracker.md), `help` (GUIDE.md). No shortcut means the full flow. Tell new users these exist.
+The user may type a shortcut: `setup` (agents/setup.md, plus reader.md for new documents), `gmail` (agents/gmail-setup.md), `find` (steps 2 to 5), `followup` (agents/followup.md), `kpi` (agents/tracker.md), `help` (GUIDE.md). No shortcut means the full flow. Tell new users these exist.
 
 ## Steps
 
@@ -31,6 +31,7 @@ The user may type a shortcut: `setup` (agents/setup.md, plus reader.md for new d
    - Create a `documents/` folder and ask them to attach their CV, and a cover letter if they have one, **right in the chat**. Save the files there yourself. Only if your app cannot save an attachment, open that folder (or give its path) and ask them to drop the files in.
    - Follow `agents/reader.md`.
    - Follow `agents/setup.md` (ready-made questions), skipping what the documents already answer.
+   - Follow `agents/gmail-setup.md`. The user may postpone it until the first send.
 
    If `profile.md` exists, first run `agents/followup.md` for applications that are due.
 2. **Search.** Run `agents/offers.md` and `agents/companies.md` as two parallel sub-agents. Without sub-agents, do one then the other. Merge, write each company one way ("Acme", not "Acme Inc." in one place), remove duplicates and companies already in `applications.csv`.

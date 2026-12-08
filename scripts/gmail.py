@@ -154,7 +154,7 @@ def credentials(path=CREDENTIALS):
     if path.is_file():
         for line in path.read_text(encoding="utf-8-sig").splitlines():
             name, _, value = line.partition("=")
-            values[name.strip()] = value.strip()
+            values[name.strip()] = value.strip().strip("\"'")
     address = values.get("GMAIL_ADDRESS")
     password = "".join(values.get("GMAIL_APP_PASSWORD", "").split())
     if not address or not password:
@@ -187,6 +187,12 @@ class Gmail:
         except (OSError, smtplib.SMTPException):
             smtp.close()  # already delivered: a failed goodbye must not cause a resend
 
+    def check(self):
+        with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=60) as smtp:
+            smtp.login(self.address, self.password)
+        with imaplib.IMAP4_SSL("imap.gmail.com", 993) as imap:
+            imap.login(self.address, self.password)
+
     def replied(self, address, since):
         # shortcut: bounces come from mailer-daemon and are not detected; parse them if it matters.
         with imaplib.IMAP4_SSL("imap.gmail.com", 993) as imap:
@@ -211,14 +217,21 @@ class Gmail:
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("mode", choices=["draft", "send", "followup", "sync"])
-    parser.add_argument("outbox", type=Path, nargs="?", help="not needed for sync")
+    parser.add_argument("mode", choices=["draft", "send", "followup", "sync", "check"])
+    parser.add_argument("outbox", type=Path, nargs="?", help="not needed for sync or check")
     parser.add_argument("--limit", type=int, default=10, help="max sends per day")
     args = parser.parse_args()
-    if args.mode != "sync" and not args.outbox:
+    if args.mode not in ("sync", "check") and not args.outbox:
         parser.error("outbox file required")
     address, password = credentials()
     client, log = Gmail(address, password), Path("applications.csv")
+    if args.mode == "check":
+        try:
+            client.check()
+        except (OSError, smtplib.SMTPException, imaplib.IMAP4.error) as error:
+            sys.exit(f"Gmail connection failed: {error}")
+        print(f"Gmail connection OK for {address}. Nothing was sent.")
+        return
     if args.mode == "sync":
         results = [(company, "wrote back") for company in sync(client, log)]
         print(f"{len(results)} new replies")

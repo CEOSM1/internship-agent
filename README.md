@@ -38,21 +38,30 @@ New here? Read the [guide](GUIDE.md).
 
 ## Connect Gmail
 
-If your app has a Gmail connector that can attach files, connect it. Otherwise (Python 3.9+ needed):
+**Easiest:** say **gmail** (Claude Code: `/intern-gmail`) and your assistant guides you step by step, asking you to confirm each one.
 
-1. Turn on 2-Step Verification on your Google account.
-2. Create an app password at https://myaccount.google.com/apppasswords
-3. Create the credentials file **yourself**, in a terminal or editor, never in the chat:
+By hand:
+
+1. **Connector.** If your app has a Gmail connector that can attach files, connect it and stop here. Otherwise continue (Python 3.9+ needed: `python3 --version`).
+2. **2-Step Verification.** Open https://myaccount.google.com/signinoptions/two-step-verification, sign in and turn it on.
+3. **App password.** Open https://myaccount.google.com/apppasswords, name it `internship-agent`, click Create and keep the 16 letters on screen.
+4. **Credentials file.** Create it **yourself**, never in the chat. On Mac (Linux and Windows commands are in [agents/gmail-setup.md](agents/gmail-setup.md)):
 
 ```bash
-mkdir -p ~/.config/internship-agent && touch ~/.config/internship-agent/credentials && chmod 600 ~/.config/internship-agent/credentials
+mkdir -p ~/.config/internship-agent && touch ~/.config/internship-agent/credentials && chmod 600 ~/.config/internship-agent/credentials && open -e ~/.config/internship-agent/credentials
 ```
 
-Put these two lines in it:
+   Write these two lines with your values, save and close:
 
 ```
 GMAIL_ADDRESS=you@gmail.com
 GMAIL_APP_PASSWORD=xxxx xxxx xxxx xxxx
+```
+
+5. **Test.** From the skill folder (this sends nothing):
+
+```bash
+python3 scripts/gmail.py check
 ```
 
 An app password gives full access to your mail. Delete it in your Google account when your search is over. School and work accounts often do not offer app passwords.

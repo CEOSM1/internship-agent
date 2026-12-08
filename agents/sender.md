@@ -18,4 +18,4 @@ python3 SKILL_DIR/scripts/gmail.py send outbox.json --limit DAILY_LIMIT
 
 Use `draft` instead of `send` if the user wants to press Send in Gmail themselves. Drafts are logged as `drafted`, so that company is not written to again.
 
-If the script says credentials are missing, point the user to the README. They create the file themselves.
+If credentials are missing or login fails, follow `agents/gmail-setup.md`. The user creates the file themselves.

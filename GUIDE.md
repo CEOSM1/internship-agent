@@ -5,7 +5,7 @@
 2. Say **"Find me an internship"**.
 3. Attach your CV, and a cover letter if you have one, in the chat.
 4. Answer the questions: countries, positions, dates, duration, markets.
-5. Connect Gmail ([how](README.md#connect-gmail)). Do this in your own settings or terminal, never paste a password in the chat.
+5. Connect Gmail. Your assistant walks you through it one step at a time (type **gmail** to restart it). Never paste a password in the chat.
 
 ## 2. Your first applications
 You get a list of offers and companies, then one email for each. Answer **approve**, **edit** or **drop**. Read every email: you are the one signing it. Nothing leaves without your yes.
@@ -15,6 +15,7 @@ You get a list of offers and companies, then one email for each. Answer **approv
 | Claude Code | Any other app, type | What it does |
 |---|---|---|
 | `/intern-setup` | setup | Change your criteria or documents |
+| `/intern-gmail` | gmail | Connect Gmail step by step |
 | `/intern-find` | find | Search and prepare applications |
 | `/intern-followup` | followup | Relance companies that have not answered |
 | `/intern-kpi` | kpi | Check Gmail and update the tracker |
