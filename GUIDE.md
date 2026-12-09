@@ -77,5 +77,8 @@ Type **found**. It stops the automation for good, updates the tracker and remind
 | It wants to write to a company twice | Safety rule working. To allow it, delete that company's line in `applications.csv`. |
 | Update the skill | `git -C ~/.claude/skills/internship-agent pull` (path differs in other apps), then run the shortcut copy command again. |
 
+## Give it strength
+If this helped you, star the repository on GitHub (the ⭐ button) and tell a friend. It is free and made for students like you.
+
 ## Your data
 Everything stays on your computer: your CV, `profile.md`, `applications.csv`, `tracker.xlsx` and the Gmail password file. The repository ignores all of them. Your assistant's provider sees what you write in the chat and the pages it reads, as usual.

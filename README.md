@@ -153,6 +153,16 @@ python3 -B -m unittest discover -s scripts
 - Sends and drafts are logged in `applications.csv`. Delete a row only if you really want to write to that company again, for example after deleting its draft.
 - You are the sender: check each email, and respect the anti-spam rules of your country and the terms of job sites.
 
+## Give it strength ⭐ (donne-lui de la force)
+
+This project is free and made to help students find their first internship. If it helped you, please:
+
+- **Star the repository**: click the ⭐ **Star** button at the top right of this page. It takes two seconds and helps other students find it.
+- **Share it** with a friend who is looking for an internship.
+- **Tell us what worked and what did not**: [open an issue](https://github.com/CEOSM1/internship-agent/issues) or write a short comment.
+
+Merci !
+
 ## License
 
 [MIT](LICENSE)
