@@ -1,15 +1,80 @@
 # internship-agent
 
-> **New here? Read the [guide](GUIDE.md)**: 15 minutes from install to your first applications, plus a daily-use part.
+**Your AI assistant finds internships, writes your applications and sends them from your Gmail, but only after you say yes.**
 
-An agent skill that reads your CV and cover letter, searches internships and companies, writes a tailored application for each, sends the ones **you approve** from your Gmail, and follows up when nobody answers. No AI API key: your assistant does the thinking.
+![How it works](docs/images/how-it-works.svg)
 
-## Install
+You give it your CV and tell it what you want. It searches offers and companies, writes one email per company from your real CV, and follows up when nobody answers. You approve every email. It can also work every day by itself until you find your internship. No AI key, no account to create: your own assistant does the work.
+
+> New here? The [step-by-step guide](GUIDE.md) takes about 15 minutes. This is an early version: if something breaks, please [open an issue](https://github.com/CEOSM1/internship-agent/issues).
+
+## What you need
+- An AI assistant app that can use skills: **Claude Code**, **Codex**, **Antigravity** or the **Claude app**. (ChatGPT, Gemini or Grok chats: see [the chat version](#using-chatgpt-gemini-or-grok).)
+- A **Gmail** account (a personal one works best).
+- Your **CV** (a PDF), and a cover letter if you have one.
+
+## Install (no coding)
+
+![Install in 3 steps](docs/images/install.svg)
+
+The simplest way is to let your assistant do it. Open it in a new empty folder and send:
+
+> Install this skill for me: https://github.com/CEOSM1/internship-agent , and add its shortcuts.
+
+Say yes when it asks permission. Then type **Find me an internship**.
+
+**Claude app (claude.ai) instead?** Click the green **Code** button on this page, then **Download ZIP**. Unzip it and rename the folder to exactly `internship-agent`. Zip that folder again. In Claude, turn on code execution (Settings, Capabilities), then go to Customize, Skills, **+**, **Upload a skill**, and choose your ZIP.
+
+## Use it
+
+![A first session](docs/images/conversation.svg)
+
+1. **Say "Find me an internship"** and attach your CV (and cover letter) in the chat. You do not have to copy files anywhere.
+2. **Answer the questions.** Click your choices: fields, positions, countries, dates, duration.
+3. **Connect Gmail.** Type **gmail** and your assistant guides you, one small step at a time. Never paste a password in the chat.
+4. **Approve, edit or drop** each email. Only approved emails are sent, with your CV attached.
+5. **Type `auto`** to let it keep working every day. It checks your replies and prepares new emails, and tells you when something is waiting. Type **`review`** to approve. It never sends on its own.
+6. **Type `found`** when you get your internship. Everything stops.
+
+| Type this | What happens |
+|---|---|
+| `find` | Search and prepare applications |
+| `review` | Approve and send what is waiting |
+| `followup` | Relance companies that did not answer |
+| `kpi` | Update your tracker |
+| `auto` | Daily automation (prepares, never sends) |
+| `gmail` | Connect or fix Gmail |
+| `found` | You found it, stop everything |
+| `help` | Show the guide |
+
+In Claude Code, put `/intern-` in front: `/intern-find`, `/intern-kpi`, and so on.
+
+## Your tracker
+
+Your assistant keeps an Excel file, `tracker.xlsx`, up to date: applications sent, answers, response rate, interviews, offers and follow-ups due. It refreshes whenever it sends, follows up or checks your mail. Reopen the file to see the new numbers.
+
+![Example tracker (made-up data)](docs/images/tracker-example.png)
+
+## Is it safe?
+- **Nothing is sent without your yes.** Daily runs only prepare.
+- Emails use only what your CV says. **Read each one**: you are the sender.
+- It writes only to email addresses companies published, never guessed ones, once per company, then at most two reminders, never after a reply.
+- Your CV, your answers and your Gmail password stay on your computer. The Gmail app password is a file you create yourself, and the assistant never reads it.
+- When your search is over, delete the Gmail app password (Google account, Security, App passwords).
+
+## Using ChatGPT, Gemini or Grok
+These chats cannot run by themselves. Paste [CHAT_PROMPT.md](CHAT_PROMPT.md) and attach your CV: it finds offers and writes the emails, and you copy them to your mail (or send, if your chat is connected to Gmail).
+
+<details>
+<summary><b>For developers: manual install, Gmail by hand, tests</b></summary>
+
+### Manual install
 
 **Claude Code**
 
 ```bash
 git clone https://github.com/CEOSM1/internship-agent ~/.claude/skills/internship-agent
+mkdir -p ~/.claude/commands && cp ~/.claude/skills/internship-agent/commands/*.md ~/.claude/commands/
 ```
 
 **Codex**
@@ -24,65 +89,42 @@ git clone https://github.com/CEOSM1/internship-agent ~/.agents/skills/internship
 git clone https://github.com/CEOSM1/internship-agent ~/.gemini/config/skills/internship-agent
 ```
 
-**Claude app (claude.ai):** turn on code execution (Settings > Capabilities), zip the `internship-agent` folder, then Customize > Skills > + > Create skill > Upload a skill. There, sending needs a Gmail connector that can attach files; without one you get the texts to send yourself.
+Update with `git -C <that folder> pull`.
 
-**ChatGPT, Gemini, Grok, any chat:** paste [CHAT_PROMPT.md](CHAT_PROMPT.md) and attach your CV.
+### Gmail by hand
+Needs Python 3.9+. If your app has a Gmail connector that can attach files, use it instead.
 
-Then, in an empty folder, say: *"Find me an internship."* The first time, attach your CV (and cover letter) in the chat. It then asks a few rounds of questions about the countries, positions, duration, markets and companies you want.
-
-**Shortcuts (Claude Code):** to get `/intern-find`, `/intern-kpi` and the others:
-
-```bash
-mkdir -p ~/.claude/commands && cp ~/.claude/skills/internship-agent/commands/*.md ~/.claude/commands/
-```
-
-New here? Read the [guide](GUIDE.md).
-
-**Automation:** type `auto` once and your assistant schedules a daily run on your computer. It checks Gmail, updates the tracker and prepares applications for you to approve with `review`. It never sends by itself, and `found` stops it for good.
-
-## Connect Gmail
-
-**Easiest:** say **gmail** (Claude Code: `/intern-gmail`) and your assistant guides you step by step, asking you to confirm each one.
-
-By hand:
-
-1. **Connector.** If your app has a Gmail connector that can attach files, connect it and stop here. Otherwise continue (Python 3.9+ needed: `python3 --version`).
-2. **2-Step Verification.** Open https://myaccount.google.com/signinoptions/two-step-verification, sign in and turn it on.
-3. **App password.** Open https://myaccount.google.com/apppasswords, name it `internship-agent`, click Create and keep the 16 letters on screen.
-4. **Credentials file.** Create it **yourself**, never in the chat. On Mac (Linux and Windows commands are in [agents/gmail-setup.md](agents/gmail-setup.md)):
-
-```bash
-mkdir -p ~/.config/internship-agent && touch ~/.config/internship-agent/credentials && chmod 600 ~/.config/internship-agent/credentials && open -e ~/.config/internship-agent/credentials
-```
-
-   Write these two lines with your values, save and close:
+1. Turn on 2-Step Verification: https://myaccount.google.com/signinoptions/two-step-verification
+2. Create an app password at https://myaccount.google.com/apppasswords
+3. Create `~/.config/internship-agent/credentials` yourself (Mac, Linux and Windows commands are in [agents/gmail-setup.md](agents/gmail-setup.md)) with:
 
 ```
 GMAIL_ADDRESS=you@gmail.com
 GMAIL_APP_PASSWORD=xxxx xxxx xxxx xxxx
 ```
 
-5. **Test.** From the skill folder (this sends nothing):
+4. Check the login (sends nothing): `python3 scripts/gmail.py check`
+
+School and work accounts often do not offer app passwords.
+
+### Tests
 
 ```bash
-python3 scripts/gmail.py check
+python3 -B -m unittest discover -s scripts
 ```
 
-An app password gives full access to your mail. Delete it in your Google account when your search is over. School and work accounts often do not offer app passwords.
+### How it is built
+`SKILL.md` is the workflow and rules, `agents/` holds one file per role (setup, reader, offers, companies, writer, sender, follow-up, tracker, automation, Gmail setup), and `scripts/` has two standard-library Python files: `gmail.py` (draft, send, follow-up, sync, check) and `tracker.py` (Excel). Design notes are in `docs/`.
 
-## Safety
+</details>
+
+## Safety rules in detail
 
 - Nothing is sent without your approval.
 - Only published addresses, one application per company, 10 sends a day by default.
 - Follow-ups: after 7 days, at most 2, never after a reply, and only with your approval. Say *"follow up"* whenever you like.
 - Sends and drafts are logged in `applications.csv`. Delete a row only if you really want to write to that company again, for example after deleting its draft.
 - You are the sender: check each email, and respect the anti-spam rules of your country and the terms of job sites.
-
-## Test
-
-```bash
-python3 -B -m unittest discover -s scripts
-```
 
 ## License
 

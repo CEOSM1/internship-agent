@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<rect width="960" height="470" rx="16" fill="#f6f8fa"/>
+<text x="480" y="32" text-anchor="middle" font-size="16" font-weight="700" fill="#1f2328">What a first session looks like (illustration)</text>
+<rect x="500" y="52" width="436" height="40" rx="14" fill="#ddf4ff" stroke="#54aeff"/><text x="520" y="78" font-size="14" fill="#1f2328">You: Find me an internship [attach: my-cv.pdf]</text>
+<rect x="24" y="108" width="520" height="76" rx="14" fill="#fff" stroke="#d0d7de"/><text x="44" y="134" font-size="14" fill="#1f2328">Assistant: Thanks, I read your CV. A few questions:</text><text x="44" y="158" font-size="13" fill="#57606a">Which field?  [Tech] [Finance] [Marketing] [Other]    Where?  [France] [Remote]</text>
+<rect x="640" y="200" width="296" height="40" rx="14" fill="#ddf4ff" stroke="#54aeff"/><text x="660" y="226" font-size="14" fill="#1f2328">You: clicks your answers</text>
+<rect x="24" y="256" width="620" height="170" rx="14" fill="#fff" stroke="#d0d7de"/><text x="44" y="282" font-size="14" fill="#1f2328">Assistant: I found 12 targets. Here is the first email:</text>
+<rect x="44" y="296" width="580" height="78" rx="8" fill="#f6f8fa"/><text x="58" y="320" font-size="12" fill="#1f2328">To: jobs@example-company.com   Subject: Data internship, 6 months from March</text><text x="58" y="342" font-size="12" fill="#57606a">Hello, I liked your recent project on ... My CV is attached. Best regards, ...</text><text x="58" y="362" font-size="12" fill="#57606a">(example text)</text>
+<rect x="44" y="384" width="100" height="30" rx="8" fill="#1a7f37"/><text x="94" y="404" text-anchor="middle" font-size="13" fill="#fff" font-weight="700">Approve</text>
+<rect x="154" y="384" width="80" height="30" rx="8" fill="#fff" stroke="#d0d7de"/><text x="194" y="404" text-anchor="middle" font-size="13" fill="#1f2328">Edit</text>
+<rect x="244" y="384" width="80" height="30" rx="8" fill="#fff" stroke="#d0d7de"/><text x="284" y="404" text-anchor="middle" font-size="13" fill="#1f2328">Drop</text>
+<text x="680" y="330" font-size="13" fill="#57606a">You decide for every email.</text><text x="680" y="352" font-size="13" fill="#57606a">Nothing is sent before you</text><text x="680" y="374" font-size="13" fill="#57606a">approve it.</text>
+</svg>

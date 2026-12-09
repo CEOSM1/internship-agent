@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 330" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<rect width="960" height="330" rx="16" fill="#f6f8fa"/>
+<text x="480" y="34" text-anchor="middle" font-size="16" font-weight="700" fill="#1f2328">Install in 3 steps, no coding</text>
+<g>
+<rect x="24" y="56" width="288" height="250" rx="12" fill="#fff" stroke="#d0d7de"/><circle cx="56" cy="88" r="18" fill="#0969da"/><text x="56" y="94" text-anchor="middle" font-size="18" fill="#fff" font-weight="700">1</text>
+<text x="86" y="94" font-size="15" font-weight="700" fill="#1f2328">Open your AI app</text>
+<text x="44" y="130" font-size="13" fill="#57606a">Claude Code, Codex or</text><text x="44" y="150" font-size="13" fill="#57606a">Antigravity, in a new empty</text><text x="44" y="170" font-size="13" fill="#57606a">folder called "my-internship".</text>
+<rect x="44" y="196" width="248" height="86" rx="8" fill="#eaeef2"/><text x="60" y="224" font-size="12" fill="#57606a">my-internship</text><text x="60" y="246" font-size="12" fill="#57606a">(empty for now)</text>
+<rect x="336" y="56" width="288" height="250" rx="12" fill="#fff" stroke="#d0d7de"/><circle cx="368" cy="88" r="18" fill="#0969da"/><text x="368" y="94" text-anchor="middle" font-size="18" fill="#fff" font-weight="700">2</text>
+<text x="398" y="94" font-size="15" font-weight="700" fill="#1f2328">Send this message</text>
+<rect x="356" y="116" width="248" height="120" rx="14" fill="#ddf4ff" stroke="#54aeff"/>
+<text x="372" y="144" font-size="13" fill="#1f2328">Install this skill for me:</text><text x="372" y="164" font-size="12" fill="#0969da">github.com/CEOSM1/</text><text x="372" y="182" font-size="12" fill="#0969da">internship-agent</text><text x="372" y="208" font-size="13" fill="#1f2328">and add its / shortcuts.</text>
+<text x="356" y="268" font-size="12" fill="#57606a">Your AI does the technical part.</text><text x="356" y="286" font-size="12" fill="#57606a">Say yes if it asks permission.</text>
+<rect x="648" y="56" width="288" height="250" rx="12" fill="#fff" stroke="#d0d7de"/><circle cx="680" cy="88" r="18" fill="#0969da"/><text x="680" y="94" text-anchor="middle" font-size="18" fill="#fff" font-weight="700">3</text>
+<text x="710" y="94" font-size="15" font-weight="700" fill="#1f2328">Say hello to it</text>
+<rect x="668" y="116" width="248" height="52" rx="14" fill="#ddf4ff" stroke="#54aeff"/><text x="684" y="147" font-size="14" fill="#1f2328">Find me an internship</text>
+<text x="668" y="198" font-size="13" fill="#57606a">or type  /intern-find</text><text x="668" y="224" font-size="13" fill="#57606a">It asks for your CV and a few</text><text x="668" y="244" font-size="13" fill="#57606a">questions. That is the setup.</text>
+</g></svg>

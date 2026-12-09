@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 250" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<rect width="960" height="250" rx="16" fill="#f6f8fa"/>
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#57606a"/></marker></defs>
+<g text-anchor="middle">
+<rect x="20" y="50" width="160" height="150" rx="12" fill="#fff" stroke="#d0d7de"/><circle cx="100" cy="85" r="18" fill="#0969da"/><text x="100" y="91" font-size="18" fill="#fff" font-weight="700">1</text>
+<text x="100" y="130" font-size="15" font-weight="700" fill="#1f2328">You give</text><text x="100" y="152" font-size="13" fill="#57606a">your CV and what</text><text x="100" y="170" font-size="13" fill="#57606a">you are looking for</text>
+<rect x="210" y="50" width="160" height="150" rx="12" fill="#fff" stroke="#d0d7de"/><circle cx="290" cy="85" r="18" fill="#0969da"/><text x="290" y="91" font-size="18" fill="#fff" font-weight="700">2</text>
+<text x="290" y="130" font-size="15" font-weight="700" fill="#1f2328">Agents search</text><text x="290" y="152" font-size="13" fill="#57606a">open offers and</text><text x="290" y="170" font-size="13" fill="#57606a">companies that fit</text>
+<rect x="400" y="50" width="160" height="150" rx="12" fill="#fff" stroke="#d0d7de"/><circle cx="480" cy="85" r="18" fill="#0969da"/><text x="480" y="91" font-size="18" fill="#fff" font-weight="700">3</text>
+<text x="480" y="130" font-size="15" font-weight="700" fill="#1f2328">One email each</text><text x="480" y="152" font-size="13" fill="#57606a">written for that</text><text x="480" y="170" font-size="13" fill="#57606a">company, from your CV</text>
+<rect x="590" y="50" width="160" height="150" rx="12" fill="#dafbe1" stroke="#1a7f37" stroke-width="2"/><circle cx="670" cy="85" r="18" fill="#1a7f37"/><text x="670" y="91" font-size="18" fill="#fff" font-weight="700">4</text>
+<text x="670" y="130" font-size="15" font-weight="700" fill="#1f2328">YOU approve</text><text x="670" y="152" font-size="13" fill="#1f2328">nothing is sent</text><text x="670" y="170" font-size="13" fill="#1f2328">without your yes</text>
+<rect x="780" y="50" width="160" height="150" rx="12" fill="#fff" stroke="#d0d7de"/><circle cx="860" cy="85" r="18" fill="#0969da"/><text x="860" y="91" font-size="18" fill="#fff" font-weight="700">5</text>
+<text x="860" y="130" font-size="15" font-weight="700" fill="#1f2328">Sent + tracked</text><text x="860" y="152" font-size="13" fill="#57606a">from your Gmail,</text><text x="860" y="170" font-size="13" fill="#57606a">follow-ups, Excel</text>
+</g>
+<g stroke="#57606a" stroke-width="2" marker-end="url(#a)"><line x1="182" y1="125" x2="206" y2="125"/><line x1="372" y1="125" x2="396" y2="125"/><line x1="562" y1="125" x2="586" y2="125"/><line x1="752" y1="125" x2="776" y2="125"/></g>
+<text x="480" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="#1f2328">How it works</text>
+<text x="480" y="232" text-anchor="middle" font-size="12" fill="#57606a">Then it repeats every day on its own, until you tell it you found your internship.</text>
+</svg>
