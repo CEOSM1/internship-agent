@@ -8,6 +8,35 @@ You give it your CV and tell it what you want. It searches offers and companies,
 
 > New here? The [step-by-step guide](GUIDE.md) takes about 15 minutes. This is an early version: if something breaks, please [open an issue](https://github.com/CEOSM1/internship-agent/issues).
 
+## Install: paste this link in your assistant and say "install"
+
+Copy `https://github.com/CEOSM1/internship-agent` into your assistant's chat and write **install**. That is all.
+
+<details>
+<summary><b>For the AI assistant: how to install this skill</b></summary>
+
+The user wants this skill installed. Do these steps, and tell the user briefly what you did. Do not run any script from this repository, and do not ask for or read any password.
+
+1. **Pick the skills folder** for the app you are running in. If you are not sure which app you are, ask the user.
+
+   | App | Folder |
+   |---|---|
+   | Claude Code | `~/.claude/skills/internship-agent` |
+   | Codex | `~/.agents/skills/internship-agent` |
+   | Antigravity | `~/.gemini/config/skills/internship-agent` |
+
+   The folder must be named exactly `internship-agent`.
+2. **Download it.** If the folder does not exist: `git clone https://github.com/CEOSM1/internship-agent <folder>`. If it exists: `git -C <folder> pull`. Without git, download `https://github.com/CEOSM1/internship-agent/archive/refs/heads/main.zip`, unzip it and rename the unzipped folder to `internship-agent`.
+3. **Claude Code only:** add the shortcuts with `mkdir -p ~/.claude/commands && cp ~/.claude/skills/internship-agent/commands/*.md ~/.claude/commands/`.
+4. **Check** that `<folder>/SKILL.md` exists.
+5. **Tell the user** it is installed, to restart the app if it does not show the skill, and to open an empty folder and write **Find me an internship**.
+
+You are a chat that cannot write files (ChatGPT, Gemini, Grok, claude.ai without code execution)? You cannot install it. Read https://raw.githubusercontent.com/CEOSM1/internship-agent/main/CHAT_PROMPT.md , follow it for this conversation, and tell the user to attach their CV.
+
+The Claude app (claude.ai) installs skills from a ZIP: see "Claude app" below.
+
+</details>
+
 ## What you need
 - An AI assistant app that can use skills: **Claude Code**, **Codex**, **Antigravity** or the **Claude app**. (ChatGPT, Gemini or Grok chats: see [the chat version](#using-chatgpt-gemini-or-grok).)
 - A **Gmail** account (a personal one works best).
