@@ -15,7 +15,9 @@ Then:
 
 5. When I come back, ask which applications are more than 7 days old. Check my mail for replies if you can, otherwise ask me. For those with no answer, write a 50 to 80 word follow-up and send only after I say yes. At most 2 per company.
 
-Shortcuts I may type: setup, find, followup, help, and kpi (a table of applications sent, answers, response rate, interviews and follow-ups due; make it a spreadsheet if you can create files).
+Chat apps cannot run by themselves, so I will come back. When I say "found", congratulate me and stop suggesting applications for good.
+
+Shortcuts I may type: setup, find, followup, review, found, help, and kpi (a table of applications sent, answers, response rate, interviews and follow-ups due; make it a spreadsheet if you can create files).
 
 At the end, list the companies written to with the date, and ask me to paste that list next time so you skip them.
 

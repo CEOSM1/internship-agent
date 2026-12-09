@@ -36,6 +36,8 @@ mkdir -p ~/.claude/commands && cp ~/.claude/skills/internship-agent/commands/*.m
 
 New here? Read the [guide](GUIDE.md).
 
+**Automation:** type `auto` once and your assistant schedules a daily run on your computer. It checks Gmail, updates the tracker and prepares applications for you to approve with `review`. It never sends by itself, and `found` stops it for good.
+
 ## Connect Gmail
 
 **Easiest:** say **gmail** (Claude Code: `/intern-gmail`) and your assistant guides you step by step, asking you to confirm each one.

@@ -16,6 +16,9 @@ You get a list of offers and companies, then one email for each. Answer **approv
 |---|---|---|
 | `/intern-setup` | setup | Change your criteria or documents |
 | `/intern-gmail` | gmail | Connect Gmail step by step |
+| `/intern-auto` | auto | Daily automation: replies, tracker, new applications prepared. It never sends by itself |
+| `/intern-review` | review | Approve and send what the automation prepared |
+| `/intern-found` | found | You found your internship: stops everything |
 | `/intern-find` | find | Search and prepare applications |
 | `/intern-followup` | followup | Relance companies that have not answered |
 | `/intern-kpi` | kpi | Check Gmail and update the tracker |
@@ -26,7 +29,9 @@ You can add details: `/intern-find only Berlin, fintech`.
 ## 4. Your tracker
 `tracker.xlsx` shows applications sent, answers, response rate, interviews, offers and follow-ups due. It refreshes when you send, follow up or type **kpi**, not on its own. Close and reopen it to see new numbers. Tell your assistant about phone calls and interviews so they count.
 
-## 5. A good weekly routine
-- Monday: `find`, then send 5 to 10 good applications.
-- Thursday: `followup`.
-- Friday: `kpi`. Few answers after 20 applications? Use `setup` to widen your criteria or improve your CV.
+## 5. It keeps working for you
+Type **auto** once. Every day your assistant checks Gmail for replies, updates the tracker and prepares new applications and follow-ups. **It never sends on its own**: type **review** when it tells you something is waiting, and approve what you like. It needs your computer on and the app open. When you find your internship, type **found** and everything stops.
+
+## 6. A good weekly routine
+- Each morning: `review` what was prepared, approve the good ones.
+- Friday: look at the tracker (`kpi`). Few answers after 20 applications? Use `setup` to widen your criteria or improve your CV.
