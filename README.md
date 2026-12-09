@@ -1,5 +1,7 @@
 # internship-agent
 
+> **New here? Read the [guide](GUIDE.md)**: 15 minutes from install to your first applications, plus a daily-use part.
+
 An agent skill that reads your CV and cover letter, searches internships and companies, writes a tailored application for each, sends the ones **you approve** from your Gmail, and follows up when nobody answers. No AI API key: your assistant does the thinking.
 
 ## Install

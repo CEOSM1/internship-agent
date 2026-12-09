@@ -24,11 +24,12 @@ Work in the user's folder, not in this skill's folder: `documents/`, `profile.md
 
 ## Shortcuts
 
-The user may type a shortcut: `setup` (agents/setup.md, plus reader.md for new documents), `gmail` (agents/gmail-setup.md), `auto` / `auto off` / `daily` / `review` / `found` (agents/automation.md), `find` (steps 2 to 5), `followup` (agents/followup.md), `kpi` (agents/tracker.md), `help` (GUIDE.md). No shortcut means the full flow. Tell new users these exist.
+The user may type a shortcut: `setup` (agents/setup.md, plus reader.md for new documents), `gmail` (agents/gmail-setup.md), `auto` / `auto off` / `daily` / `review` / `found` (agents/automation.md), `find` (steps 2 to 5), `followup` (agents/followup.md), `kpi` (agents/tracker.md), `help` (show `GUIDE.md`: Part 1 to a new user, Part 2 otherwise, in their language). No shortcut means the full flow. Tell new users these exist, and that `GUIDE.md` explains everything.
 
 ## Steps
 
 1. **Setup.** If `profile.md` is missing, this is a new user. Before anything else:
+   - Welcome them in two or three lines (what you will do, that nothing is sent without their yes, that `help` shows the guide), in their language.
    - Create a `documents/` folder and ask them to attach their CV, and a cover letter if they have one, **right in the chat**. Save the files there yourself. Only if your app cannot save an attachment, open that folder (or give its path) and ask them to drop the files in.
    - Follow `agents/reader.md`.
    - Follow `agents/setup.md` (ready-made questions), skipping what the documents already answer.
